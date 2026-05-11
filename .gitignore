@@ -1,0 +1,20 @@
+# Node / Firebase Functions
+node_modules/
+lib/
+dist/
+coverage/
+firebase-debug.log*
+firestore-debug.log
+firestore-debug.log*
+ui-debug.log*
+
+# Env / secrets
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store

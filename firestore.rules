@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Server-owned leaderboard surfaces.
+    match /leaderboards/{boardKey} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /leaderboards/{boardKey}/entries/{entryId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /runs/{runId} {
+      // Writes only via Cloud Functions (Admin SDK). Owner may read own runs.
+      allow create, update, delete: if false;
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+  }
+}
